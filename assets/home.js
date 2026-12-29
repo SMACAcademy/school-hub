@@ -24,10 +24,10 @@ const COL = ['#ffb21a', '#ff5c93', '#35d58d', '#5cb0ff', '#b08cff', '#ff8a5c', '
 
 /* ---- continue where you stopped ---- */
 const all = K.flatMap(k => k.chapters.map(x => ({ ...x, k }))), last = H.get('last', null), lx = last && all.find(x => x.id === last.id && x.ready), pct = x => H.pct(x.id, (x.ideas || []).length, x.skills || 0);
-if (lx) $('#cont').append(el('a.cont.ac-' + lx.ac, { href: lx.url + (last.tab && last.tab !== 'learn' ? '#' + last.tab : '') }, el('span', { html: H.badge(lx.seed, pct(lx), 58) }), el('span', null, 'Carry on with', el('b', null, lx.title)), el('span.btn', null, 'Continue')));
+if (lx) $('#cont').append(el('a.cont.ac-' + lx.ac, { href: lx.url + (last.tab && last.tab !== 'learn' ? '#' + last.tab : '') }, el('span', { html: H.badge(lx.seed, pct(lx), 58) }), el('span', null, 'Carry on with', el('b', { html: H.M(lx.title) })), el('span.btn', null, 'Continue')));
 
 /* ---- classes ---- */
-const chap = x => { const n = (x.ideas || []).length; const inn = [el('div.hd', null, el('div', null, el('small', null, (x.part ? x.part + ' · ' : '') + 'Chapter'), el('span.n', null, String(x.n))), el('span', { html: H.badge(x.seed, x.ready ? pct(x) : 0, 100) })), el('div.bd', null, el('h3', null, x.title), el('p', null, x.sub), el('div.mt', null, x.ready ? (pct(x) > 0 ? Math.round(pct(x) * 100) + '% of your kolam drawn' : `${n} ideas · ${x.toys} toys · ${x.book} book answers`) : 'Coming soon'))]; return x.ready ? el('a.cc.ac-' + x.ac, { href: x.url }, ...inn) : el('div.cc.off', null, ...inn); };
+const chap = x => { const n = (x.ideas || []).length; const inn = [el('div.hd', null, el('div', null, el('small', null, (x.part ? x.part + ' · ' : '') + 'Chapter'), el('span.n', null, String(x.n))), el('span', { html: H.badge(x.seed, x.ready ? pct(x) : 0, 100) })), el('div.bd', null, el('h3', { html: H.M(x.title) }), el('p', null, x.sub), el('div.mt', null, x.ready ? (pct(x) > 0 ? Math.round(pct(x) * 100) + '% of your kolam drawn' : `${n} ideas · ${x.toys} toys · ${x.book} book answers`) : 'Coming soon'))]; return x.ready ? el('a.cc.ac-' + x.ac, { href: x.url }, ...inn) : el('div.cc.off', null, ...inn); };
 function show(id, keep) {
   const k = K.find(c => c.id === id) || K[1]; H.set('class', k.id); [...$('#pick').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.c === k.id)); const z = $('#cls'); z.innerHTML = '';
   if (k.soon) z.append(el('h2', null, k.name), el('p.muted', null, `${k.name} mathematics comes after Classes 7 and 8 are finished.`));

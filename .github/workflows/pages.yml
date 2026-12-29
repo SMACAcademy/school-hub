@@ -1,0 +1,40 @@
+# Checks every chapter's data, then publishes only the public folders to GitHub Pages.
+name: Publish website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the data of every chapter
+        run: |
+          for f in content/*.js; do id=$(basename "$f" .js); node tests/dump.js "$id" > out.json; node -e 'const d=JSON.parse(require("fs").readFileSync("out.json"));if(d.problems.length){console.error(process.argv[1],d.problems);process.exit(1)}console.log(process.argv[1],JSON.stringify(d.n))' "$id"; done; rm out.json
+      - name: Collect the public files
+        run: |
+          mkdir site
+          cp -r index.html 404.html sw.js manifest.webmanifest robots.txt sitemap.xml assets content class-7 class-8 pdf site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

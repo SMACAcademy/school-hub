@@ -36,10 +36,12 @@ function mth(s) {
 }
 /* commas for bare numbers of 4+ digits in running text: 1521 → 1,521. Years ("in 1918", "499 CE") and <span class="nb"> stay as they are. */
 const commas = t => t.replace(/<span class="nb">[^<]*<\/span>|<[^>]*>|((?:\b(?:in|year|since|around|about|born|died|until)\s+)?)(?<![\d.,#\w])(\d{4,})(?![\d\w]|,\d)(?!\s*(?:CE|BCE|AD|BC)\b)/gi, (m, w, n) => !n ? m : w && n.length === 4 && +n >= 1000 && +n <= 2100 ? m : w + H.IN(BigInt(n)));
-H.M = s => s == null ? '' : commas(String(s)
+/* the heading font draws the bar of ā ī ū in the wrong place, so those letters use the text font */
+const macron = t => t.replace(/<[^>]*>|[āīūĀĪŪ]/g, m => m[0] === '<' ? m : `<span class="mu">${m}</span>`);
+H.M = s => s == null ? '' : macron(commas(String(s)
   .replace(/\$([^$]+)\$/g, (_, m) => `<span class="m">${mth(m)}</span>`)
   .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-  .replace(/_{3,}/g, '<span class="blank" aria-label="blank"></span>'));
+  .replace(/_{3,}/g, '<span class="blank" aria-label="blank"></span>')));
 /* plain text of a marked-up string (tests, titles, speech) */
 H.plain = s => String(s == null ? '' : s).replace(/\$([^$]+)\$/g, (_, m) => m.replace(/\{([^{}]*)\}\/\/\{([^{}]*)\}/g, '($1)/($2)').replace(/\/\//g, '/').replace(/["{}]/g, '').replace(/-/g, '−').replace(/\*/g, '×')).replace(/\*\*/g, '').replace(/<[a-zA-Z\/][^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 

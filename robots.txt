@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smacacademy.github.io/school-hub/sitemap.xml
