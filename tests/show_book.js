@@ -1,0 +1,3 @@
+// node tests/show_book.js <id> [block]  → prints the book answers as plain text, for proof-reading against the book
+const H = require('../assets/core.js'); globalThis.fig = () => ' [FIG] '; require('../content/' + process.argv[2] + '.js'); const c = H.chapters[process.argv[2]], P = x => H.plain(typeof x === 'function' ? x() : x);
+c.book.filter(b => !process.argv[3] || b.id === process.argv[3]).forEach(b => { console.log(`\n### ${b.h} (${b.id}) ${b.pg}`); b.items.forEach(q => console.log(`[${q.n}] ${P(q.q)}\n   ${q.s.map(s => P(s.s || s)).join(' | ')}\n   = ${P(q.a)}${q.note ? '\n   NOTE ' + P(q.note) : ''}`)); });
