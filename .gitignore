@@ -1,0 +1,8 @@
+_inputs/
+*.zip
+_private/
+tests/shots/
+tests/tmp/
+__pycache__/
+*.local.json
+.claude/settings.local.json
