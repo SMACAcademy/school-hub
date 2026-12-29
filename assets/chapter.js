@@ -8,7 +8,7 @@ const STAR = '<svg class="ic star" viewBox="0 0 24 24" aria-hidden="true"><path 
 let c, P, main, cur = {};
 
 H.boot = id => {
-  c = H.chapters[id]; const cat = G.CATALOG.classes.flatMap(k => k.chapters.map(x => ({ ...x, k }))), me = cat.find(x => x.id === id), i = cat.indexOf(me); document.body.className = 'ch ac-' + me.ac; H.set('last', { id, tab: 'learn' });
+  c = H.chapters[id]; const cat = G.CATALOG.classes.flatMap(k => k.chapters.map(x => ({ ...x, k }))), me = cat.find(x => x.id === id), i = cat.indexOf(me); if (me) H.set('class', me.k.id); document.body.className = 'ch ac-' + me.ac; H.set('last', { id, tab: 'learn' });
   c.skills = c.skills || []; c.learn = c.learn || []; const near = d => { const x = cat[i + d]; return x && x.ready && x.k === me.k ? x : null; };
   const badge = el('div.bdg'), pctT = el('span'), drawB = () => { const p = H.pct(id, c.learn.length, c.skills.length); badge.innerHTML = H.badge(me.seed, p, 150, 5); pctT.textContent = Math.round(p * 100) + '% drawn'; };
   const TABS = [['learn', 'Learn'], ['practice', 'Practice'], ['games', 'Games'], ['cards', 'Flashcards'], ['quiz', 'Quiz'], ['book', 'Book answers'], ['sheet', 'Cheat sheet']].filter(([k]) => ({ practice: c.skills.length, games: (c.games || []).length, cards: (c.cards || []).length, quiz: (c.quiz || []).length, book: (c.book || []).length, sheet: (c.sheet || []).length })[k] !== 0);
