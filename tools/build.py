@@ -1,5 +1,6 @@
 """School Hub build: chapter pages, search index, offline worker list, PDFs.
   py -3.10 tools/build.py            pages + index (a second)
+  py -3.10 tools/build.py --tracked  only chapters already in git (while others are being written)
   py -3.10 tools/build.py --pdf [id …]   also print the cheat sheets and notes to pdf/ (headless Chromium)
 A chapter goes live when content/<id>.js exists."""
 import json, subprocess, sys, pathlib, html, hashlib, threading, re
@@ -13,7 +14,7 @@ def node(js):
     return json.loads(r.stdout)
 
 def info():
-    return node(r'''const fs=require('fs');const C=require('./assets/catalog.js');const H=require('./assets/core.js');globalThis.fig=()=>'';const out={classes:C.classes.map(k=>({...k,chapters:k.chapters.map(x=>{const f='content/'+x.id+'.js';if(!fs.existsSync(f))return x;try{require('./'+f)}catch(e){console.error('SKIPPED '+f+': '+e.message);return x}const c=H.chapters[x.id];if(!c)return x;return{...x,ready:1,skills:c.skills.length,ideas:c.learn.map(l=>[l.id,H.plain(l.t)]),sk:c.skills.map(s=>[s.id,H.plain(s.t)]),book:(c.book||[]).reduce((a,b)=>a+b.items.length,0),toys:c.learn.reduce((a,l)=>a+[].concat(l.toy||[]).length,0),games:(c.games||[]).length,quiz:(c.quiz||[]).length,cards:(c.cards||[]).length}})}))};console.log(JSON.stringify(out))''')
+    return node(r'''const fs=require('fs');const C=require('./assets/catalog.js');const H=require('./assets/core.js');globalThis.fig=()=>'';const out={classes:C.classes.map(k=>({...k,chapters:k.chapters.map(x=>{const f='content/'+x.id+'.js';if(!fs.existsSync(f))return x;try{require('./'+f)}catch(e){console.error('SKIPPED '+f+': '+e.message);return x}const c=H.chapters[x.id];if(!c||!c.learn||!c.skills)return x;return{...x,ready:1,skills:c.skills.length,ideas:c.learn.map(l=>[l.id,H.plain(l.t)]),sk:c.skills.map(s=>[s.id,H.plain(s.t)]),book:(c.book||[]).reduce((a,b)=>a+b.items.length,0),toys:c.learn.reduce((a,l)=>a+[].concat(l.toy||[]).length,0),games:(c.games||[]).length,quiz:(c.quiz||[]).length,cards:(c.cards||[]).length}})}))};console.log(JSON.stringify(out))''')
 
 def v(*files):  # short content hash so browsers fetch a new file only when it changed
     return hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in files)).hexdigest()[:8]
@@ -46,6 +47,11 @@ def page(x, k):
 
 def pages():
     cat = info(); idx = {}
+    if '--tracked' in sys.argv:  # only chapters already added to git (others are still being written)
+        have = subprocess.run(['git', 'ls-files', 'content'], cwd=ROOT, capture_output=True, text=True).stdout
+        for k in cat['classes']:
+            for x in k['chapters']:
+                if f"content/{x['id']}.js" not in have: x.pop('ready', None)
     for k in cat['classes']:
         for x in k['chapters']:
             if x.get('ready'): idx[x['id']] = {a: x[a] for a in ('ideas', 'sk', 'book', 'toys', 'games', 'quiz', 'cards', 'skills')}

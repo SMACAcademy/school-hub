@@ -31,7 +31,7 @@ const chap = x => { const n = (x.ideas || []).length; const inn = [el('div.hd', 
 function show(id, keep) {
   const k = K.find(c => c.id === id) || K[1]; H.set('class', k.id); [...$('#pick').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.c === k.id)); const z = $('#cls'); z.innerHTML = '';
   if (k.soon) z.append(el('h2', null, k.name), el('p.muted', null, `${k.name} mathematics comes after Classes 7 and 8 are finished.`));
-  else { const parts = [...new Set(k.chapters.map(x => x.part || ''))]; z.append(el('h2', null, k.name + ' Mathematics'), el('p.muted', { html: `Goes with your NCERT book, <i>${k.book}</i>.` })); parts.forEach(p => { if (p) z.append(el('h3.part', null, p)); z.append(el('div.trail', null, ...k.chapters.filter(x => (x.part || '') === p).map(chap))); }); if (k.n === 7) z.append(el('p.muted', { html: 'Part II of the Class 7 book will be added next.' })); }
+  else { const parts = [...new Set(k.chapters.map(x => x.part || ''))]; z.append(el('h2', null, k.name + ' Mathematics'), el('p.muted', { html: `Goes with your NCERT book, <i>${k.book}</i>.` })); parts.forEach(p => { if (p) z.append(el('h3.part', null, p)); z.append(el('div.trail', null, ...k.chapters.filter(x => (x.part || '') === p).map(chap))); }); }
   if (!keep) history.replaceState(null, '', '#' + k.id);
 }
 K.forEach(k => $('#pick').append(el('button', { type: 'button', 'data-c': k.id, onclick: () => show(k.id) }, k.name, el('small', null, k.soon ? 'Coming later' : `${k.chapters.filter(x => x.ready).length} chapters`))));

@@ -10,7 +10,7 @@ Reader: a curious 12 or 13 year old who may find maths hard, often on a phone, r
 
 ## Before writing
 
-- Read the whole book chapter. Text: `_inputs/ncert-7-1/gegp1NN.txt`, `_inputs/ncert-8-1/hegp1NN.txt`, `_inputs/ncert-8-2/hegp2NN.txt` (page marks inside). The text **loses powers, fractions, tables and figures**, so also look at the pages: `python -I -c "import fitz; ..."` → `get_pixmap(dpi=80)`, tile 2 to 4 pages in one image in your scratch folder, zoom in with a `clip` where a figure or fraction matters. Read every page that has a question, figure or answer on it.
+- Read the whole book chapter. Text: `_inputs/ncert-7-1/gegp1NN.txt`, `_inputs/ncert-7-2/gegp2NN.txt`, `_inputs/ncert-8-1/hegp1NN.txt`, `_inputs/ncert-8-2/hegp2NN.txt` (page marks inside). The text **loses powers, fractions, tables and figures**, so also look at the pages: `python -I -c "import fitz; ..."` → `get_pixmap(dpi=80)`, tile 2 to 4 pages in one image in your scratch folder, zoom in with a `clip` where a figure or fraction matters. Read every page that has a question, figure or answer on it.
 - The last pages of the PDF print the official answers. Compare each of your answers with them. If the book is wrong, give the right answer and explain in `note`.
 - List every question: each *Figure it Out*, *Try This*, *Math Talk*, in-text “?” question, project and puzzle. All of them must appear in Book answers.
 
