@@ -84,6 +84,7 @@ def browser(cid, url, fast, sizes, part):
                     p.locator('.prow .pk button').nth(l).click(); note(f'practice {s} L{l}')
                     p.get_by_role('button', name='Show me how').click(); p.evaluate("document.querySelectorAll('.rv').forEach(r=>r.all());document.querySelectorAll('.why').forEach(d=>d.open=true)"); note(f'practice {s} L{l} steps')
                     if p.locator('.zone .stage').count(): bad.extend(f'{w}px practice {s} L{l}: {m}' for m in p.locator('.zone').evaluate(TEXTS))
+                    many = p.evaluate('''([cid,s,l,src])=>{const T=eval(src),k=H.chapters[cid].skills.find(x=>x.id===s),z=document.createElement('div'),out=new Set();z.className='zone';document.querySelector('.pz').append(z);for(let i=0;i<30;i++){const q=H.item(k,H.rng(i*37+l+1),l);if(!q||!q.fig)break;z.innerHTML=H.M(typeof q.fig==='function'?q.fig():q.fig);T(z).forEach(m=>out.add(m+' (seed '+(i*37+l+1)+')'))}z.remove();return[...out].slice(0,4)}''', [cid, s, l, TEXTS]); bad.extend(f'{w}px practice {s} L{l} figure: {m}' for m in many)
                     if l == 1: p.locator('.pz').screenshot(path=str(shots / f'_practice-{s}_{w}.png'))
             for g in range(p.evaluate(f"H.chapters['{cid}'].games.length")):
                 p.evaluate(f"H.go('games','{g}')"); p.get_by_role('button', name='Start').click(); p.wait_for_timeout(150); note(f'game {g}'); p.locator('main').screenshot(path=str(shots / f'_game{g}_{w}.png'))

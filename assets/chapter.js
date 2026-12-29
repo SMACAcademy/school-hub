@@ -43,7 +43,7 @@ const mark = (bs, right, chosen) => bs.forEach(b => { b.disabled = true; if (+b.
 /* ---------- Learn ---------- */
 function learn(sub) {
   const L = c.learn, p0 = H.prog(c.id); let i = Math.max(0, L.findIndex(x => x.id === sub)); if (!sub) { const k = L.findIndex(x => !p0.c[x.id]); i = k < 0 ? 0 : k; }
-  const rail = el('nav.rail', { 'aria-label': 'Ideas in this chapter' }, el('ol', null, ...L.map((x, j) => el('li', null, el('a', { href: '#learn/' + x.id, html: `<span class="nb">${j + 1}</span><span>${M(x.t)}</span>${STAR}` }))))), art = el('article.con');
+  const rail = el('nav.rail', { 'aria-label': 'Ideas in this chapter' }, el('ol', null, ...L.map((x, j) => el('li', null, el('a', { href: '#learn/' + x.id, html: `<span class="cnb">${j + 1}</span><span>${M(x.t)}</span>${STAR}` }))))), art = el('article.con');
   main.append(el('div.lay', null, rail, art)); const toys = [];
   const mk = () => [...rail.querySelectorAll('a')].forEach((a, j) => { a.classList.toggle('got', !!H.prog(c.id).c[L[j].id]); a.toggleAttribute('aria-current', j === i); }); mk();
   const x = L[i]; concept(x, i, art, toys, () => { mk(); }); const cu = rail.querySelector('[aria-current]'); if (cu) rail.scrollLeft = cu.offsetLeft - 60;
@@ -51,7 +51,7 @@ function learn(sub) {
   cur.kill = () => toys.forEach(t => t.kill());
 }
 function concept(x, i, art, toys, onStar) {
-  const add = (...n) => art.append(...n.filter(Boolean)); add(el('h2', { html: `<span class="nb">${i + 1}</span> ${M(x.t)}` }));
+  const add = (...n) => art.append(...n.filter(Boolean)); add(el('h2', { html: `<span class="cnb">${i + 1}</span> ${M(x.t)}` }));
   if (x.see) add(el('div.see', { html: typeof x.see === 'function' ? x.see() : x.see }));
   [].concat(x.toy || []).forEach(d => { const b = el('div.toy'); add(el('section.toyw', null, el('div.th', null, el('h3', { html: d.t }), el('p', { html: d.how })), b, d.notice ? el('details.notice', null, el('summary', null, 'What did you notice?'), el('div', { html: d.notice })) : null)); toys.push(new H.Toy(b, d)); });
   if (x.rule) add(el('section.rule', null, el('h3', null, x.ruleT || 'The big idea'), el('div', { html: x.rule })));

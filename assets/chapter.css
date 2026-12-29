@@ -18,12 +18,12 @@ main{padding-top:26px!important;min-height:60vh}
 .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .rail a{display:flex;gap:.65em;align-items:center;padding:.5em .6em;border-radius:12px;color:var(--ink2);text-decoration:none;line-height:1.25}
 .rail a:hover{background:var(--card)}.rail [aria-current]{background:var(--card);color:var(--ink);font-weight:700}
-.nb{display:inline-grid;place-items:center;min-width:1.75em;height:1.75em;border-radius:50%;background:var(--ac-s);color:var(--ac-t);font:700 .92em var(--head);flex:none}
-.rail [aria-current] .nb{background:var(--ac);color:var(--on)}
+.cnb{display:inline-grid;place-items:center;min-width:1.75em;height:1.75em;border-radius:50%;background:var(--ac-s);color:var(--ac-t);font:700 .92em var(--head);flex:none}
+.rail [aria-current] .cnb{background:var(--ac);color:var(--on)}
 .star{stroke:var(--line);fill:none;margin-left:auto}.got .star,.star1 .star{fill:var(--sun);stroke:var(--sun)}
 .star1{display:flex;align-items:center;gap:.5em;font:700 1.05rem var(--head);margin:.8em 0 0}.star1 .star{margin:0}
 .con{max-width:860px;min-width:0}
-.con h2{font-size:clamp(1.6rem,3.6vw,2.2rem);display:flex;gap:.45em;align-items:center;margin-bottom:.55em}.con h2 .nb{font-size:.62em;background:var(--ac);color:var(--on)}
+.con h2{font-size:clamp(1.6rem,3.6vw,2.2rem);display:flex;gap:.45em;align-items:center;margin-bottom:.55em}.con h2 .cnb{font-size:.62em;background:var(--ac);color:var(--on)}
 .con>*+*{margin-top:22px}.see,.more{font-size:1.1rem;max-width:42em}
 .see ul,.more ul,.rule ul,.see ol,.more ol{margin:.3em 0 .8em;padding-left:1.25em}
 /* toys sit on squared paper */
