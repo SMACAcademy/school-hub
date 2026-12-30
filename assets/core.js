@@ -5,7 +5,7 @@ const H = G.H = {};
 const esc = H.esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* ---------- maths markup: $...$ ----------
-   a//b fraction (use {…} for longer parts) · ^2 ^{n+1} · _1 _{ab} · √{…} ∛{…} · "cm" upright text · * → × · - → − */
+   a//b fraction (use {…} for longer parts) · ^2 ^{n+1} · _1 _{ab} · √{…} ∛{…} · ~{27} a bar on top (repeating decimals) · "cm" upright text · * → × · - → − */
 function grp(s, i) { // read a {…} group, a number or one letter starting at i → [content, next]
   if (s[i] === '{') { let d = 0, j = i; for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}' && !--d) break; } return [s.slice(i + 1, j), j + 1]; }
   const m = /^-?(\d[\d,.]*\d|\d|[a-zA-Zπθ?□])/.exec(s.slice(i)); return m ? [m[0], i + m[0].length] : ['', i];
@@ -27,6 +27,7 @@ function mth(s) {
     }
     if (c === '^' || c === '_') { const [a, j] = grp(s, i + 1); const t = c === '^' ? 'sup' : 'sub'; out += `<${t}>${mth(a)}</${t}>`; i = j; continue; }
     if (c === '√' || c === '∛') { const [a, j] = grp(s, i + 1); out += `<span class="rt" role="img" aria-label="${c === '∛' ? 'cube' : 'square'} root of ${esc(a)}">${c === '∛' ? '<span class="r3">3</span>' : ''}<svg class="rs" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 12.5 2.8 11l3 7.6L9.9.9"/></svg><span class="ro">${mth(a)}</span></span>`; i = j; continue; }
+    if (c === '~') { const [a, j] = grp(s, i + 1); out += `<span class="ol">${/^\d+$/.test(a) ? `<span class="nb">${a}</span>` : mth(a)}</span>`; i = j; continue; }
     if (c === '"') { const j = s.indexOf('"', i + 1); out += esc(s.slice(i + 1, j)); i = j + 1; continue; }
     if (s.substr(i, 2) === '<=') { out += '≤'; i += 2; continue; }
     if (s.substr(i, 2) === '>=') { out += '≥'; i += 2; continue; }
@@ -43,7 +44,7 @@ H.M = s => s == null ? '' : macron(commas(String(s)
   .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
   .replace(/_{3,}/g, '<span class="blank" aria-label="blank"></span>')));
 /* plain text of a marked-up string (tests, titles, speech) */
-H.plain = s => String(s == null ? '' : s).replace(/\$([^$]+)\$/g, (_, m) => m.replace(/\{([^{}]*)\}\/\/\{([^{}]*)\}/g, '($1)/($2)').replace(/\/\//g, '/').replace(/["{}]/g, '').replace(/-/g, '−').replace(/\*/g, '×')).replace(/\*\*/g, '').replace(/<[a-zA-Z\/][^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+H.plain = s => String(s == null ? '' : s).replace(/\$([^$]+)\$/g, (_, m) => m.replace(/~\{([^{}]*)\}/g, '($1)').replace(/\{([^{}]*)\}\/\/\{([^{}]*)\}/g, '($1)/($2)').replace(/\/\//g, '/').replace(/["{}]/g, '').replace(/-/g, '−').replace(/\*/g, '×')).replace(/\*\*/g, '').replace(/<[a-zA-Z\/][^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 /* ---------- numbers ---------- */
 H.IN = (n, d) => { // Indian grouping: 12,34,567
@@ -96,6 +97,11 @@ H.evalx = (src, env) => {
 const num = H.num = raw => {
   let s = String(raw).trim().toLowerCase().replace(/[−–]/g, '-').replace(/^.*=/, '').replace(/₹|rs\.?|%|°/g, '').trim();
   s = s.replace(/(\d),(?=\d)/g, '$1');
+  s = s.replace(/sqrt\s*\(?|root\s*(?:of\s*)?|√\s*\(?/g, '√').replace(/pi(?![a-z])/g, 'π');
+  if (/[√π]/.test(s)) { // surds and multiples of π: 5√2, √50/2, 6π cm, π/3
+    const q = /^(-?)\s*(\d+\.?\d*|\.\d+)?(?:\s*\/\s*(\d+))?\s*\*?\s*(?:√(\d+\.?\d*)\)?)?\s*(π)?\s*(?:\/\s*(\d+))?\s*(?:[a-z][a-z.²³\s^\d]*)?$/.exec(s.replace(/×/g, '*'));
+    return q && (q[4] || q[5]) ? { v: (q[1] ? -1 : 1) * (q[2] == null ? 1 : +q[2]) / (q[3] || 1) * Math.sqrt(q[4] == null ? 1 : +q[4]) * (q[5] ? Math.PI : 1) / (q[6] || 1) } : null;
+  }
   s = s.replace(/([\d.])\s*([a-z][a-z.²³\s\/^\d]*)$/i, (m, d) => d).trim();
   let m;
   if ((m = /^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(s))) return { v: (m[1] ? -1 : 1) * (+m[2] + m[3] / m[4]), a: +m[3], b: +m[4], mixed: +m[2] };
@@ -124,7 +130,7 @@ H.judge = (ans, raw) => { // → {ok, msg}
     } catch (e) { return { ok: false, blank: true, msg: `Write an expression using ${vs.join(', ') || 'numbers'}, like ${ans.x.length > 8 ? '3' + (vs[0] || 'n') + ' + 2' : '2' + (vs[0] || 'n') + ' − 5'}.` }; }
   }
   if (ans.l) {
-    const parts = s.replace(/\band\b/gi, ',').split(/[,;\s]+/).filter(Boolean).map(num); if (parts.some(p => !p)) return { ok: false, blank: true, msg: 'Write the numbers with commas between them.' };
+    const parts = s.replace(/[()]/g, ' ').replace(/\band\b/gi, ',').split(/[,;\s]+/).filter(Boolean).map(num); if (parts.some(p => !p)) return { ok: false, blank: true, msg: 'Write the numbers with commas between them.' };
     const a = parts.map(p => p.v), b = ans.l.slice(); if (a.length !== b.length) return { ok: false, msg: a.length < b.length ? 'Some are missing.' : 'There are too many.' };
     const f = ans.ordered ? x => x : x => x.sort((p, q) => p - q); const A = f(a), B = f(b); return { ok: A.every((v, i) => Math.abs(v - B[i]) < 1e-9) };
   }
