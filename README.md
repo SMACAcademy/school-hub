@@ -1,6 +1,6 @@
 # School Hub
 
-**Maths you can play with, for Class 7 and Class 8.** Class 9 is being added now. Free, no sign-in, works on any phone.
+**Maths you can play with, for Classes 7, 8 and 9.** Free, no sign-in, works on any phone.
 
 ### → [smacacademy.github.io/school-hub](https://smacacademy.github.io/school-hub/)
 

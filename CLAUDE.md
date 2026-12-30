@@ -1,6 +1,6 @@
 # School Hub
 
-Free maths site for Classes 7 to 10 (7 and 8 complete; 9 is listed, lessons not written), following NCERT *Ganita Prakash* (7, 8) and *Ganita Manjari* (9). Static, no framework. Live at https://smacacademy.github.io/school-hub/ (every push to `main` publishes through `.github/workflows/pages.yml`).
+Free maths site for Classes 7 to 10 (7, 8 and 9 complete; 10 comes later), following NCERT *Ganita Prakash* (7, 8) and *Ganita Manjari* (9). Static, no framework. Live at https://smacacademy.github.io/school-hub/ (every push to `main` publishes through `.github/workflows/pages.yml`).
 
 - `assets/catalog.js` classes and chapters (hand edited) · `content/<id>.js` one file for each chapter · `assets/core.js` markup, answer checking, kolam · `assets/toys.js` toy kit · `assets/chapter.js` chapter page · `assets/home.js` home page. Generated: `assets/index.js`, `class-*/*.html`, `sitemap.xml`, `pdf/`.
 - **Writing or changing a chapter: read `tools/WRITING-GUIDE.md` first.** `content/c8-01.js` is the model.
