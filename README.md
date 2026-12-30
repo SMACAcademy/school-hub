@@ -1,12 +1,12 @@
 # School Hub
 
-**Maths you can play with, for Class 7 and Class 8.** Free, no sign-in, works on any phone.
+**Maths you can play with, for Class 7 and Class 8.** Class 9 is coming next. Free, no sign-in, works on any phone.
 
 ### → [smacacademy.github.io/school-hub](https://smacacademy.github.io/school-hub/)
 
 ![School Hub](assets/og.png)
 
-It goes chapter by chapter with the NCERT textbook *Ganita Prakash*. Every chapter has:
+It goes chapter by chapter with the NCERT textbooks (*Ganita Prakash* for Classes 7 and 8, *Ganita Manjari* for Class 9). Every chapter has:
 
 | | |
 |---|---|

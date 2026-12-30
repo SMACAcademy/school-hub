@@ -36,7 +36,23 @@
       [6, 'Algebra Play', 'Number tricks and why they always work', 'sun', 33, 'Part 2'],
       [7, 'Area', 'From rectangles to every polygon', 'leaf', 34, 'Part 2'],
     ], { book: 'Ganita Prakash, Grade 8, Parts I and II' }),
-    { id: 'class-9', n: 9, name: 'Class 9', chapters: [], soon: 1 }, { id: 'class-10', n: 10, name: 'Class 10', chapters: [], soon: 1 },
+    cls(9, [
+      [1, 'Orienting Yourself: The Use of Coordinates', 'Two numbers that pin down any point', 'sky', 51, 'Part 1'],
+      [2, 'Introduction to Linear Polynomials', 'Patterns that grow by the same step, and their straight lines', 'clay', 52, 'Part 1'],
+      [3, 'The World of Numbers', 'From counting marks on bone to √2 and π', 'plum', 53, 'Part 1'],
+      [4, 'Exploring Algebraic Identities', 'Tiles and squares that show why identities work', 'leaf', 54, 'Part 1'],
+      [5, 'I’m Up and Down, and Round and Round', 'Circles, chords and the angles they make', 'sun', 55, 'Part 1'],
+      [6, 'Measuring Space: Perimeter and Area', 'Arcs, sectors and Heron’s formula', 'rose', 56, 'Part 1'],
+      [7, 'The Mathematics of Maybe: Introduction to Probability', 'Dice, coins, tree diagrams and measuring chance', 'sky', 57, 'Part 1'],
+      [8, 'Predicting What Comes Next: Exploring Sequences and Progressions', 'Rules for patterns that add or multiply', 'clay', 58, 'Part 1'],
+      [9, 'Propositions and their Converses', 'If X then Y. Is it true the other way round?', 'plum', 59, 'Part 2'],
+      [10, 'How Quantities Combine: Understanding Data', 'Mixtures, weighted averages and stacked columns', 'leaf', 60, 'Part 2'],
+      [11, 'The World of Algorithms', 'Step-by-step recipes, from adding to Euclid’s method', 'rose', 61, 'Part 2'],
+      [12, 'Quadrilaterals', 'Parallelograms, midpoints and proofs', 'sky', 62, 'Part 2'],
+      [13, 'Two Variables, One Line', 'Pairs of equations, slopes and where lines meet', 'sun', 63, 'Part 2'],
+      [14, 'Math of Space: Surface Area and Volume', 'Boxes, cylinders, cones, pyramids and spheres', 'clay', 64, 'Part 2'],
+    ], { book: 'Ganita Manjari, Grade 9, Parts I and II' }),
+    { id: 'class-10', n: 10, name: 'Class 10', chapters: [], soon: 1 },
   ] };
 })();
 if (typeof module !== 'undefined') module.exports = globalThis.CATALOG;

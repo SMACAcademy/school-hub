@@ -30,11 +30,11 @@ if (lx) $('#cont').append(el('a.cont.ac-' + lx.ac, { href: lx.url + (last.tab &&
 const chap = x => { const n = (x.ideas || []).length; const inn = [el('div.hd', null, el('div', null, el('small', null, (x.part ? x.part + ' · ' : '') + 'Chapter'), el('span.n', null, String(x.n))), el('span', { html: H.badge(x.seed, x.ready ? pct(x) : 0, 100) })), el('div.bd', null, el('h3', { html: H.M(x.title) }), el('p', null, x.sub), el('div.mt', null, x.ready ? (pct(x) > 0 ? Math.round(pct(x) * 100) + '% of your kolam drawn' : `${n} ideas · ${x.toys} toys · ${x.book} book answers`) : 'Coming soon'))]; return x.ready ? el('a.cc.ac-' + x.ac, { href: x.url }, ...inn) : el('div.cc.off', null, ...inn); };
 function show(id, keep) {
   const k = K.find(c => c.id === id) || K[1]; H.set('class', k.id); [...$('#pick').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.c === k.id)); const z = $('#cls'); z.innerHTML = '';
-  if (k.soon) z.append(el('h2', null, k.name), el('p.muted', null, `${k.name} mathematics comes after Classes 7 and 8 are finished.`));
-  else { const parts = [...new Set(k.chapters.map(x => x.part || ''))]; z.append(el('h2', null, k.name + ' Mathematics'), el('p.muted', { html: `Goes with your NCERT book, <i>${k.book}</i>.` })); parts.forEach(p => { if (p) z.append(el('h3.part', null, p)); z.append(el('div.trail', null, ...k.chapters.filter(x => (x.part || '') === p).map(chap))); }); }
+  if (k.soon) z.append(el('h2', null, k.name), el('p.muted', null, `${k.name} mathematics comes after Class 9.`));
+  else { const parts = [...new Set(k.chapters.map(x => x.part || ''))]; z.append(el('h2', null, k.name + ' Mathematics'), el('p.muted', { html: `Goes with your NCERT book, <i>${k.book}</i>.` + (k.chapters.some(x => x.ready) ? '' : ` These are its ${k.chapters.length} chapters. The lessons are coming next.`) })); parts.forEach(p => { if (p) z.append(el('h3.part', null, p)); z.append(el('div.trail', null, ...k.chapters.filter(x => (x.part || '') === p).map(chap))); }); }
   if (!keep) history.replaceState(null, '', '#' + k.id);
 }
-K.forEach(k => $('#pick').append(el('button', { type: 'button', 'data-c': k.id, onclick: () => show(k.id) }, k.name, el('small', null, k.soon ? 'Coming later' : `${k.chapters.filter(x => x.ready).length} chapters`))));
+K.forEach(k => $('#pick').append(el('button', { type: 'button', 'data-c': k.id, onclick: () => show(k.id) }, k.name, el('small', null, k.soon ? 'Coming later' : k.chapters.some(x => x.ready) ? `${k.chapters.filter(x => x.ready).length} chapters` : 'Coming next'))));
 const hs = location.hash.slice(1); show(K.some(k => k.id === hs) ? hs : H.get('class', 'class-8'), true); if (K.some(k => k.id === hs)) $('#pick').scrollIntoView();
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (K.some(k => k.id === h)) show(h, true); });
 

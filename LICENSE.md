@@ -8,4 +8,4 @@ You may copy, share and adapt them for learning and teaching, as long as you:
 - **do not sell them** or use them commercially;
 - **share your changes under the same licence.**
 
-School Hub follows the chapters of the NCERT textbook *Ganita Prakash*. The textbook belongs to NCERT and is not included here; its questions are told in our own words. This is not an official NCERT publication.
+School Hub follows the chapters of the NCERT textbooks *Ganita Prakash* and *Ganita Manjari*. The textbooks belong to NCERT and are not included here; their questions are told in our own words. This is not an official NCERT publication.
