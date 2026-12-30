@@ -188,7 +188,7 @@ H.badge = (seed, pct, size, n) => {
 };
 
 /* one practice question from a skill (gen may return null to ask for another try) */
-H.item = (sk, r, lvl) => { let q; for (let t = 0; t < 20; t++) { q = sk.gen(r, lvl); if (q) break; } if (q && q.slips && 'n' in q.ans) q.slips = q.slips.filter(z => Math.abs(z[0] - q.ans.n) > 1e-9); return q; };
+H.item = (sk, r, lvl) => { let q; for (let t = 0; t < 20; t++) { q = sk.gen(r, lvl); if (q) break; } if (q && typeof q.fig === 'function') q.fig = q.fig(); if (q && q.slips && 'n' in q.ans) q.slips = q.slips.filter(z => Math.abs(z[0] - q.ans.n) > 1e-9); return q; };
 
 /* ---------- content registry ---------- */
 H.chapters = {};
